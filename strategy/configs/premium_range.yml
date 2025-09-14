@@ -1,0 +1,51 @@
+# Premium Range Options Trading Strategy Configuration
+# ====================================================
+#
+# This configuration file defines the parameters for the Premium Range Strategy.
+# The strategy is designed to execute a four-legged options trade based on
+# specified premium levels for Nifty options.
+
+default:
+  # ========================================================================
+  # INSTRUMENT AND EXPIRY
+  # ========================================================================
+
+  # The base instrument for trading. Currently supports NIFTY.
+  instrument: "NIFTY"
+
+  # The quantity of lots to trade for each leg.
+  # This should be a multiple of the lot size (e.g., for Nifty, the lot size is 50).
+  quantity: 50
+
+  # The week of expiry to trade.
+  # 0 = current week's expiry
+  # 1 = next week's expiry
+  # etc.
+  expiry_week: 0
+
+  # ========================================================================
+  # PREMIUM RANGE PARAMETERS
+  # ========================================================================
+
+  # The premium range [min, max] for the options to be sold.
+  # The strategy will look for an option with a premium in this range.
+  sell_premium_range: [30, 35]
+
+  # The premium range [min, max] for the options to be bought (hedging).
+  # The strategy will look for an option with a premium in this range.
+  buy_premium_range: [2, 3]
+
+  # ========================================================================
+  # ORDER EXECUTION PARAMETERS
+  # ========================================================================
+
+  # Exchange for trading options (NFO = National Stock Exchange Futures & Options)
+  exchange: "NFO"
+
+  # Order type for execution (MARKET = immediate execution at best available price)
+  order_type: "MARKET"
+
+  # Product type for margin and position management
+  # NRML: Normal margin
+  # MIS: Margin Intraday Square-off
+  product_type: "NRML"
